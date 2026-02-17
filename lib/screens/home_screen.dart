@@ -1,5 +1,6 @@
 import 'package:file_rouge_wave/model/Menu.dart';
 import 'package:file_rouge_wave/screens/scan_screen.dart';
+import 'package:file_rouge_wave/screens/setting_screen.dart';
 import 'package:file_rouge_wave/screens/transaction_screen.dart';
 import 'package:file_rouge_wave/widgets/menu_widget.dart';
 import 'package:flutter/material.dart';
@@ -63,7 +64,11 @@ class _HomeScreenState extends State<HomeScreen> {
             backgroundColor: Colors.deepPurple,
             leading: IconButton(
                 onPressed: () {
-                  print("Hello click!");
+                  Navigator.pushAndRemoveUntil(
+                      context,
+                      MaterialPageRoute(builder: (context) => const SettingScreen()),
+                          (route) => true
+                  );
                 },
                 icon: const Icon(
                   Icons.settings,
